@@ -58,6 +58,10 @@
       margin: 8px 0 12px;
     }
   </style>
+  
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#ffffff">
+
 </head>
 <body>
   <div class="login-box">
@@ -112,6 +116,12 @@
         errorMessage.textContent = "아이디 또는 비밀번호가 일치하지 않습니다.";
       }
     });
+
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
+
   </script>
 </body>
 </html>
